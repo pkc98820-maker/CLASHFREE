@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CLASHFREE — Smart Exam Scheduler</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="heart-layer" aria-hidden="true">♡　♥　　 ♡　　 ♥　　♡　　 ♥　　 ♡</div>
+  <aside class="sidebar">
+    <div class="brand"><div class="crown">♕</div><div class="brand-name">CLASHFREE</div><div class="brand-sub">Smart Exam Scheduler</div><div class="bow">🎀</div></div>
+    <nav id="nav">
+      <button class="nav-item active" data-page="dashboard">⌂ <span>Dashboard</span> ♡</button>
+      <button class="nav-item" data-page="students">♟ <span>Students</span></button>
+      <button class="nav-item" data-page="subjects">▤ <span>Subjects</span></button>
+      <button class="nav-item" data-page="registrations">☑ <span>Registrations</span></button>
+      <button class="nav-item" data-page="timetable">▦ <span>Timetable</span></button>
+      <button class="nav-item" data-page="graph">✣ <span>Conflict Graph</span></button>
+    </nav>
+    <div class="sidebar-note"><div class="big-bow">🎀</div><em>Plan Smart<br>Exam Better ♡</em><small>Made with love by Manshi</small></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><p class="eyebrow">YOUR EXAM PLANNING, MADE EFFORTLESS</p><h1 id="greeting">Good morning, Manshi! <span>♡</span></h1><p class="subtitle">A little more organised, a little less stressful ✨</p></div>
+      <div class="top-actions"><input id="globalSearch" placeholder="⌕  Search students, subjects..."><button class="icon-btn" title="Notifications">♧<i>3</i></button><div class="avatar">M</div></div>
+    </header>
+
+    <section class="page active" id="page-dashboard">
+      <div class="stats">
+        <article class="stat"><div class="stat-icon">♟</div><div><strong id="studentCount">0</strong><span>Students</span></div><b>♡</b></article>
+        <article class="stat"><div class="stat-icon">▤</div><div><strong id="subjectCount">0</strong><span>Subjects</span></div><b>♡</b></article>
+        <article class="stat"><div class="stat-icon">▦</div><div><strong id="slotCount">0</strong><span>Exam Slots</span></div><b>♡</b></article>
+        <article class="stat"><div class="stat-icon">✓</div><div><strong id="conflictCount">0</strong><span>Conflicts Resolved</span></div><b>♡</b></article>
+      </div>
+      <div class="dashboard-grid">
+        <article class="panel timetable-panel">
+          <div class="panel-head"><h2>▦ Exam Timetable <span>♡</span></h2><button class="text-btn" data-go="timetable">View all →</button></div>
+          <div class="table-wrap"><table><thead><tr><th>Subject</th><th>Date</th><th>Time</th><th>Room</th><th>Status</th></tr></thead><tbody id="dashboardTimetable"></tbody></table></div>
+          <div id="emptySchedule" class="empty" hidden>No timetable yet. Add your students and subjects, then generate one. ♡</div>
+        </article>
+        <aside class="panel quick-panel"><div class="panel-head"><h2>⚡ Quick Actions <span>♡</span></h2></div>
+          <button class="pink-btn" data-action="add-exam">▦　Add Exam</button>
+          <button class="pink-btn" data-go="students">♟　Manage Students</button>
+          <button class="pink-btn" data-action="generate">✧　Generate Timetable</button>
+          <button class="soft-btn" data-go="subjects">＋　Manage Subjects</button>
+        </aside>
+        <article class="panel upcoming-panel"><div class="panel-head"><h2>◷ Upcoming Exams <span>♡</span></h2><button class="text-btn" data-go="timetable">View calendar →</button></div><div id="upcoming" class="upcoming-list"></div></article>
+        <article class="panel graph-panel"><div class="panel-head"><h2>✣ Conflict Overview</h2><button class="text-btn" data-go="graph">View details →</button></div><div id="miniGraph" class="mini-graph"></div><p class="muted">Subjects sharing students are connected by a line.</p></article>
+      </div>
+      <div class="quote">“Dream big, plan smart, and let the timetable do the worrying.” <span>♡</span> <b>🎀</b></div>
+    </section>
+
+    <section class="page" id="page-students"><div class="page-title"><div><p class="eyebrow">PEOPLE FIRST</p><h1>Student Management ♡</h1><p class="subtitle">Add, edit and organise your student list.</p></div><button class="pink-btn compact" data-action="add-student">＋ Add Student</button></div><div class="panel"><div class="toolbar"><input class="filter" id="studentFilter" placeholder="Search students..."></div><div class="table-wrap"><table><thead><tr><th>Name</th><th>Student ID</th><th>Email</th><th>Registered Subjects</th><th>Actions</th></tr></thead><tbody id="studentsTable"></tbody></table></div></div></section>
+
+    <section class="page" id="page-subjects"><div class="page-title"><div><p class="eyebrow">YOUR COURSE LIST</p><h1>Subject Management ♡</h1><p class="subtitle">Keep subjects and exam details in one place.</p></div><button class="pink-btn compact" data-action="add-subject">＋ Add Subject</button></div><div class="panel"><div class="table-wrap"><table><thead><tr><th>Subject</th><th>Subject Code</th><th>Duration</th><th>Enrolled Students</th><th>Actions</th></tr></thead><tbody id="subjectsTable"></tbody></table></div></div></section>
+
+    <section class="page" id="page-registrations"><div class="page-title"><div><p class="eyebrow">STUDENT ↔ SUBJECT</p><h1>Registrations ♡</h1><p class="subtitle">Choose which student is taking which subject.</p></div><button class="pink-btn compact" data-action="add-registration">＋ Add Registration</button></div><div class="panel"><div class="table-wrap"><table><thead><tr><th>Student</th><th>Subject</th><th>Registration</th><th>Actions</th></tr></thead><tbody id="registrationsTable"></tbody></table></div></div></section>
+
+    <section class="page" id="page-timetable"><div class="page-title"><div><p class="eyebrow">THE BIG PLAN</p><h1>Exam Timetable ♡</h1><p class="subtitle">Generate conflict-free slots or add and edit exams manually.</p></div><div class="button-row"><button class="soft-btn" data-action="export">↓ Export CSV</button><button class="pink-btn compact" data-action="generate">✧ Generate</button><button class="pink-btn compact" data-action="add-exam">＋ Add Exam</button></div></div><div class="panel"><div class="table-wrap"><table><thead><tr><th>Subject</th><th>Date</th><th>Time</th><th>Room</th><th>Slot</th><th>Actions</th></tr></thead><tbody id="timetableTable"></tbody></table></div><div id="timetableEmpty" class="empty">Your timetable will appear here after generation. ♡</div></div><p class="hint">Tip: The automatic generator creates abstract numbered slots. You can assign dates, times and rooms manually.</p></section>
+
+    <section class="page" id="page-graph"><div class="page-title"><div><p class="eyebrow">WHO CLASHES WITH WHOM?</p><h1>Conflict Graph ♡</h1><p class="subtitle">Each node is a subject. A line means at least one student is enrolled in both.</p></div><button class="pink-btn compact" data-action="generate">✧ Colour Graph</button></div><div class="panel graph-large"><div id="fullGraph"></div><div id="conflictList" class="conflict-list"></div></div></section>
+    <footer>Made with ♡ for <strong>Manshi</strong> · CLASHFREE Smart Exam Scheduler</footer>
+  </main>
+
+  <dialog id="modal"><form method="dialog" id="modalForm"><div class="modal-head"><h2 id="modalTitle">Add details</h2><button class="close" value="cancel" aria-label="Close">×</button></div><div id="modalFields"></div><div class="modal-actions"><button class="soft-btn" value="cancel">Cancel</button><button class="pink-btn compact" id="saveModal" value="default">Save ♡</button></div></form></dialog>
+  <div id="toast" class="toast"></div>
+  <script src="js/scheduler.js"></script><script src="js/app.js"></script>
+</body></html>
